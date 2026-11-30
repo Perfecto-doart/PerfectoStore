@@ -43,7 +43,15 @@ jobs:
           git config user.name "store-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data wip
-          git diff --cached --quiet || (git commit -m "Update products and WIP images" && git pull --rebase && git push)
+          if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+          git commit -m "Update products and WIP images"
+          # data and wip files are generated, so if another run changed them meanwhile, keep this run's newer copy
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs --no-edit && git push; then echo "Saved"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "Repo changed during this run, retrying ($i/3)"; sleep $((i * 5))
+          done
+          echo "::warning::Couldn't save this run's update (the repo kept changing). The next run will catch up."
 
       - name: Collect website files
         run: |
