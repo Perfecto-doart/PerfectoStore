@@ -1,5 +1,24 @@
 [
  {
+  "name": "Robin Hood Outfit For Foxmoth, Shaienne & Shawn The Shark",
+  "collection": "robin",
+  "price": "Free",
+  "jinxxy": "https://jinxxy.com/perfecto/0nDtD",
+  "gumroad": "",
+  "image": "",
+  "bases": [
+   "Foxmoth",
+   "Shaienne",
+   "Shawn The Shark"
+  ],
+  "key": "0ndtd",
+  "firstSeen": "2026-12-06",
+  "ids": {
+   "jinxxy": "4046384569237112435",
+   "gumroad": null
+  }
+ },
+ {
   "name": "Winter Puffer Jacket Outfit For Druffle Avatar",
   "collection": "winter",
   "price": "$12",
