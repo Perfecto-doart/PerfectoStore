@@ -1,21 +1,21 @@
 [
  {
-  "name": "Robin Hood Outfit For Foxmoth, Shaienne & Shawn The Shark",
+  "name": "RobinHood Outfit For Foxmoth, Shaienne & Shawn The Shark",
   "collection": "robin",
-  "price": "Free",
-  "jinxxy": "https://jinxxy.com/perfecto/0nDtD",
-  "gumroad": "",
-  "image": "",
+  "price": "$16",
+  "jinxxy": "https://jinxxy.com/perfecto/RobinHoodFoxmothShawn",
+  "gumroad": "https://perfectodoart.gumroad.com/l/RobinHoodFoxmothShawn",
+  "image": "https://public-files.gumroad.com/l63vfg3smt92d68gx5zj80kla5g1",
   "bases": [
    "Foxmoth",
    "Shaienne",
    "Shawn The Shark"
   ],
-  "key": "0ndtd",
+  "key": "robinhoodfoxmothshawn",
   "firstSeen": "2026-12-06",
   "ids": {
    "jinxxy": "4046384569237112435",
-   "gumroad": null
+   "gumroad": "VlDCD2LX8ldd0Y42fvgPXw=="
   }
  },
  {
