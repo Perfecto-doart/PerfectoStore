@@ -59,16 +59,53 @@ const range = (nums, cur, inCents) => {
 };
 
 /* grab the og:image (cover picture) from a public product page */
-async function pageImage(url) {
-  try {
-    const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (store-sync)" } });
-    if (!r.ok) return "";
-    const html = await r.text();
-    const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
-      || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
-    return m ? m[1].replace(/&amp;/g, "&") : "";
-  } catch { return ""; }
+/* Read a public product page once: cover picture (og:image) + any reviews the page carries.
+   Jinxxy's Creator API has no reviews endpoint, so reviews can only come from the page itself:
+   1) schema.org JSON-LD (what search engines read), 2) the page's embedded app data (__NEXT_DATA__ / similar). */
+const JX_REVIEWS = new Map(); let JX_PAGE_DIAG = { pages: 0, ldReviews: 0, appReviews: 0, sampleKeys: null };
+const toRating = r => {
+  const v = r.reviewRating?.ratingValue ?? r.rating ?? r.stars ?? r.score;
+  if (v != null && !isNaN(Number(v))) return Math.max(1, Math.min(5, Math.round(Number(v))));
+  const rec = r.recommended ?? r.is_recommended ?? r.isRecommended ?? r.recommend ?? r.positive ?? r.liked;
+  return rec === true ? 5 : rec === false ? 1 : null;
+};
+const reviewText = r => String(r.reviewBody ?? r.body ?? r.content ?? r.text ?? r.comment ?? r.message ?? r.review ?? "").trim();
+const reviewName = r => String(r.author?.name ?? r.author?.username ?? r.author?.display_name ?? r.user?.username ?? r.user?.display_name ?? r.user?.name ?? r.customer?.username ?? r.reviewer?.name ?? (typeof r.author === "string" ? r.author : "") ?? "").trim();
+const reviewDate = r => String(r.datePublished ?? r.created_at ?? r.createdAt ?? r.date ?? "").slice(0, 10);
+const looksLikeReview = o => o && typeof o === "object" && !Array.isArray(o) && (reviewText(o) || toRating(o) != null) &&
+  ["recommended", "is_recommended", "isRecommended", "recommend", "reviewBody", "reviewRating", "rating", "content", "comment"].some(k => k in o);
+function findReviewArrays(node, out = [], depth = 0) {
+  if (!node || depth > 14 || out.length > 4) return out;
+  if (Array.isArray(node)) {
+    if (node.length && node.slice(0, 3).every(looksLikeReview)) { out.push(node); return out; }
+    for (const x of node) findReviewArrays(x, out, depth + 1);
+  } else if (typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) if (/review/i.test(k) && Array.isArray(v) && v.length && v.every(looksLikeReview)) out.push(v); else findReviewArrays(v, out, depth + 1);
+  }
+  return out;
 }
+async function pageInfo(url) {
+  try {
+    const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (store-sync)", accept: "text/html" } });
+    if (!r.ok) return { image: "", reviews: [] };
+    const html = await r.text(); JX_PAGE_DIAG.pages++;
+    const m = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+    const image = m ? m[1].replace(/&amp;/g, "&") : "";
+    const reviews = [];
+    // 1) JSON-LD
+    for (const s of html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try { const j = JSON.parse(s[1]); for (const node of [j].flat()) for (const g of [node, ...(node["@graph"] || [])]) for (const rv of [g?.review].flat().filter(Boolean)) { reviews.push(rv); JX_PAGE_DIAG.ldReviews++; } } catch {}
+    }
+    // 2) embedded app data
+    if (!reviews.length) {
+      for (const s of html.matchAll(/<script[^>]*(?:id=["']__NEXT_DATA__["']|type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi)) {
+        try { const arrs = findReviewArrays(JSON.parse(s[1])); for (const a of arrs) { reviews.push(...a); JX_PAGE_DIAG.appReviews += a.length; if (!JX_PAGE_DIAG.sampleKeys) JX_PAGE_DIAG.sampleKeys = Object.keys(a[0]); } } catch {}
+      }
+    }
+    return { image, reviews };
+  } catch { return { image: "", reviews: [] }; }
+}
+async function pageImage(url) { return (await pageInfo(url)).image; }
 
 /* ---------- Jinxxy ---------- */
 async function fetchJinxxy() {
@@ -131,10 +168,17 @@ async function fetchJinxxy() {
     const price = isNaN(cents) ? null : cents === 0 ? "Free" : money(inCents ? cents : cents * 100, cur);
     let img = pick(d, "cover_image.url", "cover.url", "thumbnail_url", "image_url", "images.0.url");
     if (typeof img !== "string") img = "";
-    if (!img && url) { img = await pageImage(url); await sleep(300); }
+    if (url) {
+      const info = await pageInfo(url); await sleep(300);
+      if (!img) img = info.image;
+      if (info.reviews.length) JX_REVIEWS.set(url, info.reviews);
+    }
     out.push({ id: d.id || s.id, name, url, price, image: img });
   }
   console.log(`Jinxxy products: ${out.length} | with link from API: ${out.filter(p => p.url).length} | with picture: ${out.filter(p => p.image).length}`);
+  console.log(`Jinxxy product pages read: ${JX_PAGE_DIAG.pages} | reviews found on pages: ${JX_PAGE_DIAG.ldReviews + JX_PAGE_DIAG.appReviews}` +
+    (JX_PAGE_DIAG.ldReviews + JX_PAGE_DIAG.appReviews ? ` (search-engine data: ${JX_PAGE_DIAG.ldReviews}, page data: ${JX_PAGE_DIAG.appReviews}${JX_PAGE_DIAG.sampleKeys ? ", fields: " + JX_PAGE_DIAG.sampleKeys.join(",") : ""})` :
+      " (Jinxxy pages don't include reviews in their HTML, so they can't be read without Jinxxy adding them to their API)"));
   return out;
 }
 
@@ -278,7 +322,7 @@ async function fetchDiscord() {
 
 /* ---------- reviews (Gumroad + Jinxxy) ---------- */
 // Neither store documents a public reviews API clearly, so each source is tried once and skipped if unavailable.
-async function fetchReviews(products) {
+async function fetchReviews(products, withGumroad = true) {
   const out = [];
   const pickR = r => ({
     rating: Number(r.rating ?? r.stars ?? r.score ?? 0) || null,
@@ -289,7 +333,7 @@ async function fetchReviews(products) {
   });
   const listOf = j => Array.isArray(j) ? j : (j.reviews || j.product_reviews || j.results || j.data || []);
   // Gumroad
-  if (GUMROAD_TOKEN) {
+  if (GUMROAD_TOKEN && withGumroad) {
     let ok = 0, tried = 0;
     for (const p of products.filter(p => p.ids?.gumroad)) {
       tried++;
@@ -302,20 +346,16 @@ async function fetchReviews(products) {
     }
     console.log(`Gumroad reviews: ${ok}`);
   }
-  // Jinxxy
-  if (JINXXY_API_KEY) {
-    let ok = 0, tried = 0;
-    for (const p of products.filter(p => p.ids?.jinxxy)) {
-      tried++;
-      const r = await fetch(`https://api.creators.jinxxy.com/v1/products/${encodeURIComponent(p.ids.jinxxy)}/reviews`, { headers: { "x-api-key": JINXXY_API_KEY, accept: "application/json" } });
-      if (!r.ok) { if (tried === 1) { console.log(`Jinxxy reviews not available (${r.status}), skipping`); break; } continue; }
-      const j = await r.json().catch(() => ({}));
-      if (tried === 1) console.log("Jinxxy reviews sample:", JSON.stringify(j).slice(0, 400));
-      for (const x of listOf(j)) { const v = pickR(x); if (v.rating || v.text) out.push({ ...v, id: "j-" + (v.id || p.key + "-" + out.length), source: "jinxxy", product: p.name, productKey: p.key, url: p.jinxxy }); ok++; }
-      await sleep(550);
+  // Jinxxy: from the product pages read earlier in this run
+  let jn = 0;
+  for (const p of products.filter(p => p.jinxxy && JX_REVIEWS.has(p.jinxxy))) {
+    for (const x of JX_REVIEWS.get(p.jinxxy)) {
+      const v = { rating: toRating(x), text: reviewText(x), name: reviewName(x), date: reviewDate(x), id: String(x.id ?? x.review_id ?? "") };
+      if (!v.rating && !v.text) continue;
+      out.push({ ...v, id: "j-" + (v.id || p.key + "-" + (v.name || "") + "-" + (v.date || jn)), source: "jinxxy", product: p.name, productKey: p.key, url: p.jinxxy }); jn++;
     }
-    console.log(`Jinxxy reviews: ${ok}`);
   }
+  console.log(`Jinxxy reviews: ${jn}`);
   return out.sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 80);
 }
 
@@ -378,10 +418,13 @@ try {
     else await writeIfChanged("data/products.json", merged);
     const hour = new Date().getUTCHours();
     const haveReviews = await fs.access("data/reviews.json").then(() => true, () => false);
-    if (!haveReviews || hour % 6 === 0 || process.env.FORCE_REVIEWS) {
-      try { const rv = await fetchReviews(merged); if (rv.length || !haveReviews) await writeIfChanged("data/reviews.json", rv); }
-      catch (e) { console.log("Reviews skipped:", e.message); }
-    }
+    try {
+      const gumroadNow = !haveReviews || hour % 6 === 0 || !!process.env.FORCE_REVIEWS;
+      let rv = await fetchReviews(merged, gumroadNow);
+      if (!gumroadNow) rv = [...rv, ...(await readJSON("data/reviews.json", [])).filter(r => r.source === "gumroad")];
+      rv = [...new Map(rv.map(r => [r.id, r])).values()].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 80);
+      if (rv.length || !haveReviews) await writeIfChanged("data/reviews.json", rv);
+    } catch (e) { console.log("Reviews skipped:", e.message); }
   }
 } catch (e) { failed = true; console.error("Store sync failed, keeping the old product list:\n", e.message); }
 try {
