@@ -4,8 +4,8 @@
   "collection": "winter",
   "price": "$12",
   "jinxxy": "https://jinxxy.com/perfecto/WinterPufferVulrix",
-  "gumroad": "",
-  "image": "",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterPufferVulrix",
+  "image": "https://public-files.gumroad.com/lwdr2w1aypj3dou5ui647pmue2do",
   "bases": [
    "Vulrix"
   ],
@@ -13,7 +13,7 @@
   "firstSeen": "2026-12-08",
   "ids": {
    "jinxxy": "4047761216691504496",
-   "gumroad": null
+   "gumroad": "Hdk52HW7wIUS0Lkxy3hKIQ=="
   }
  },
  {
