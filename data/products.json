@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Puffer Jacket Outfit For Vulrix Avatar",
+  "collection": "winter",
+  "price": "$12",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterPufferVulrix",
+  "gumroad": "",
+  "image": "",
+  "bases": [
+   "Vulrix"
+  ],
+  "key": "winterpuffervulrix",
+  "firstSeen": "2026-12-08",
+  "ids": {
+   "jinxxy": "4047761216691504496",
+   "gumroad": null
+  }
+ },
+ {
   "name": "RobinHood Outfit For Foxmoth, Shaienne & Shawn The Shark",
   "collection": "robin",
   "price": "$16",
