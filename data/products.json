@@ -1,5 +1,22 @@
 [
  {
+  "name": "Wrestler Outfit For AWA by Mos",
+  "collection": "wrestler",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/WrestlerAWA",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WrestlerAWA",
+  "image": "https://public-files.gumroad.com/8zr112tnt5fwl9ielnuaxsqhd1ja",
+  "bases": [
+   "AWA by Mos"
+  ],
+  "key": "wrestlerawa",
+  "firstSeen": "2026-12-12",
+  "ids": {
+   "jinxxy": "4050488692085622759",
+   "gumroad": "OhNRQOd85I_Cn9ST_buOOw=="
+  }
+ },
+ {
   "name": "Winter Puffer Jacket Outfit For Vulrix Avatar",
   "collection": "winter",
   "price": "$12",
