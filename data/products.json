@@ -1,5 +1,22 @@
 [
  {
+  "name": "Beach Outfit For AWA by Mos",
+  "collection": "summer",
+  "price": "$16",
+  "jinxxy": "https://jinxxy.com/perfecto/BeachOutfitAwa",
+  "gumroad": "https://perfectodoart.gumroad.com/l/BeachOutfitAWA",
+  "image": "https://public-files.gumroad.com/k6o794wsknm5wh90ca9j4tokb3fu",
+  "bases": [
+   "AWA by Mos"
+  ],
+  "key": "beachoutfitawa",
+  "firstSeen": "2026-12-13",
+  "ids": {
+   "jinxxy": "4051449472503252631",
+   "gumroad": "tZURnyeI2eTwdKGakn5xbA=="
+  }
+ },
+ {
   "name": "Winter Puffer Jacket Outfit For AWA by Mos",
   "collection": "winter",
   "price": "$12",
