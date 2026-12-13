@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Puffer Jacket Outfit For AWA by Mos",
+  "collection": "winter",
+  "price": "$12",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterPufferAWA",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterPufferAWA",
+  "image": "https://public-files.gumroad.com/q9jjehy56c1157rd0hq2nt3ukwmf",
+  "bases": [
+   "AWA by Mos"
+  ],
+  "key": "winterpufferawa",
+  "firstSeen": "2026-12-13",
+  "ids": {
+   "jinxxy": "4051422717616850291",
+   "gumroad": "tPqBiL37cHDlb77T-AYaaQ=="
+  }
+ },
+ {
   "name": "Wrestler Outfit For AWA by Mos",
   "collection": "wrestler",
   "price": "$10",
