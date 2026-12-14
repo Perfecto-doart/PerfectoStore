@@ -1,5 +1,22 @@
 [
  {
+  "name": "Wrestler Outfit For Vulrix",
+  "collection": "wrestler",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/WrestlerOutfitVulrix",
+  "gumroad": "",
+  "image": "",
+  "bases": [
+   "Vulrix"
+  ],
+  "key": "wrestleroutfitvulrix",
+  "firstSeen": "2026-12-14",
+  "ids": {
+   "jinxxy": "4052241373934388729",
+   "gumroad": null
+  }
+ },
+ {
   "name": "Yoga Outfit For AWA by Mos",
   "collection": "yoga",
   "price": "$10",
