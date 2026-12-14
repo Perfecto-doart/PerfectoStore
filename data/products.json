@@ -4,8 +4,8 @@
   "collection": "yoga",
   "price": "$10",
   "jinxxy": "https://jinxxy.com/perfecto/AWAYogaOutfit",
-  "gumroad": "",
-  "image": "",
+  "gumroad": "https://perfectodoart.gumroad.com/l/AWAYogaOutfit",
+  "image": "https://public-files.gumroad.com/wnbihfppy7cezezu1q7hnj1xra9z",
   "bases": [
    "AWA by Mos"
   ],
@@ -13,7 +13,7 @@
   "firstSeen": "2026-12-14",
   "ids": {
    "jinxxy": "4052128492630836733",
-   "gumroad": null
+   "gumroad": "BNFPtTRdnQsa5VocmwaLEA=="
   }
  },
  {
