@@ -4,8 +4,8 @@
   "collection": "wrestler",
   "price": "$10",
   "jinxxy": "https://jinxxy.com/perfecto/WrestlerOutfitVulrix",
-  "gumroad": "",
-  "image": "",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WrestlerOutfitVulrix",
+  "image": "https://public-files.gumroad.com/9uqfz0nhbjbq11vy4kz87cznxlgi",
   "bases": [
    "Vulrix"
   ],
@@ -13,7 +13,7 @@
   "firstSeen": "2026-12-14",
   "ids": {
    "jinxxy": "4052241373934388729",
-   "gumroad": null
+   "gumroad": "fH983qT-K90ldcONmOTtcw=="
   }
  },
  {
