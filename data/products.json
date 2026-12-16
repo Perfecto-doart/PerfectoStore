@@ -1,19 +1,19 @@
 [
  {
-  "name": "Winter Christmas Sweater For Novabeast",
+  "name": "Winter Christmas Sweater For Novabeast 1.2",
   "collection": "christmas",
   "price": "$10",
-  "jinxxy": "https://jinxxy.com/perfecto/QWvW2",
-  "gumroad": "",
-  "image": "",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterChristmasSweaterNova",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterChristmasSweaterNova",
+  "image": "https://public-files.gumroad.com/tix3tpk2wx5412ydz014n5nkrhfi",
   "bases": [
-   "Novabeast"
+   "Novabeast 1.2"
   ],
-  "key": "qwvw2",
+  "key": "winterchristmassweaternova",
   "firstSeen": "2026-12-16",
   "ids": {
    "jinxxy": "4053474950961431801",
-   "gumroad": null
+   "gumroad": "Ck23-W4eCuqJWNIVVNwnLQ=="
   }
  },
  {
