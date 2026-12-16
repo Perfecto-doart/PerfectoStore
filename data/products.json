@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Christmas Sweater For Novabeast",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/QWvW2",
+  "gumroad": "",
+  "image": "",
+  "bases": [
+   "Novabeast"
+  ],
+  "key": "qwvw2",
+  "firstSeen": "2026-12-16",
+  "ids": {
+   "jinxxy": "4053474950961431801",
+   "gumroad": null
+  }
+ },
+ {
   "name": "Wrestler Outfit For Vulrix",
   "collection": "wrestler",
   "price": "$10",
