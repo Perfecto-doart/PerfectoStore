@@ -4,8 +4,8 @@
   "collection": "christmas",
   "price": "$10",
   "jinxxy": "https://jinxxy.com/perfecto/WinterChristmasSweaterDruffle",
-  "gumroad": "",
-  "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/format=auto,onerror=redirect/324c7156-3dae-5b88-8825-1c4670e5d681/4054141330933155064/1053653533331447808.gif",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterChristmasSweaterDruffle",
+  "image": "https://public-files.gumroad.com/a3q5mwozfhw70bfronoq5bkwak2p",
   "bases": [
    "Druffle"
   ],
@@ -13,7 +13,7 @@
   "firstSeen": "2026-12-17",
   "ids": {
    "jinxxy": "4054141330933155064",
-   "gumroad": null
+   "gumroad": "6t0WoqP3HhvreC85XyNSVg=="
   }
  },
  {
