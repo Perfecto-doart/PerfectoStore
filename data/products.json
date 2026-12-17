@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Christmas Sweater For Druffle Avatar",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterChristmasSweaterDruffle",
+  "gumroad": "",
+  "image": "https://jinxxy-c.jinxxy-cdn.com/cdn-cgi/image/format=auto,onerror=redirect/324c7156-3dae-5b88-8825-1c4670e5d681/4054141330933155064/1053653533331447808.gif",
+  "bases": [
+   "Druffle"
+  ],
+  "key": "winterchristmassweaterdruffle",
+  "firstSeen": "2026-12-17",
+  "ids": {
+   "jinxxy": "4054141330933155064",
+   "gumroad": null
+  }
+ },
+ {
   "name": "Beach Outfit For Fluffgan & Nyxian",
   "collection": "summer",
   "price": "$16",
