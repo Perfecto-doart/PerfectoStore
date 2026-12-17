@@ -1,5 +1,23 @@
 [
  {
+  "name": "Beach Outfit For Fluffgan & Nyxian",
+  "collection": "summer",
+  "price": "$16",
+  "jinxxy": "https://jinxxy.com/perfecto/FluffganNyxianBeachOutfit",
+  "gumroad": "https://perfectodoart.gumroad.com/l/FluffganNyxianBeachOutfit",
+  "image": "https://public-files.gumroad.com/qfeo5d5k8ofxykf7ze0tww2vr91f",
+  "bases": [
+   "Fluffgan",
+   "Nyxian"
+  ],
+  "key": "fluffgannyxianbeachoutfit",
+  "firstSeen": "2026-12-17",
+  "ids": {
+   "jinxxy": "4054064215676159781",
+   "gumroad": "scH8JVJmYyxKaEDgms48Jg=="
+  }
+ },
+ {
   "name": "Winter Christmas Sweater For Novabeast 1.2",
   "collection": "christmas",
   "price": "$10",
