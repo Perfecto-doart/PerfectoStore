@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Puffer Jacket Outfit For Nardoragon 3.1",
+  "collection": "winter",
+  "price": "$12",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterPufferNardo",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterPufferNardo",
+  "image": "https://public-files.gumroad.com/zz8c9bilagxksvy74k7i11m253du",
+  "bases": [
+   "Nardoragon 3.1"
+  ],
+  "key": "winterpuffernardo",
+  "firstSeen": "2026-12-18",
+  "ids": {
+   "jinxxy": "4054990456830821408",
+   "gumroad": "YESM6Ol4e8CHkHIKcWmyLg=="
+  }
+ },
+ {
   "name": "Winter Christmas Sweater For Vulrix Avatar",
   "collection": "christmas",
   "price": "$10",
