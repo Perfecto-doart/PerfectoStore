@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Christmas Sweater For Vulrix Avatar",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/WinterChristmasSweaterVulrix",
+  "gumroad": "https://perfectodoart.gumroad.com/l/WinterChristmasSweaterVulrix",
+  "image": "https://public-files.gumroad.com/34nyb4c9o9ssgxzbryid85ss78q7",
+  "bases": [
+   "Vulrix"
+  ],
+  "key": "winterchristmassweatervulrix",
+  "firstSeen": "2026-12-18",
+  "ids": {
+   "jinxxy": "4054843193710086099",
+   "gumroad": "dbfstYbl3zJIBb-6k7chqw=="
+  }
+ },
+ {
   "name": "Winter Christmas Sweater For Druffle Avatar",
   "collection": "christmas",
   "price": "$10",
