@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Christmas Sweater For Awa Avatar",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/AWAWinterCas",
+  "gumroad": "https://perfectodoart.gumroad.com/l/AWAWinterCas",
+  "image": "https://public-files.gumroad.com/n368ry9nk7ep6bs4a5nv7bzqwt0m",
+  "bases": [
+   "Awa"
+  ],
+  "key": "awawintercas",
+  "firstSeen": "2026-12-26",
+  "ids": {
+   "jinxxy": "4060899708422325328",
+   "gumroad": "57iuJy58vi__YmM_4dC3hw=="
+  }
+ },
+ {
   "name": "ReFitting Tool - BlendShape Sync & Ez Edit | Blender Addon",
   "collection": "special",
   "price": "$5",
