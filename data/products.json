@@ -1,5 +1,22 @@
 [
  {
+  "name": "Winter Christmas Sweater For Ashbeast",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/AshbeastWintercas",
+  "gumroad": "https://perfectodoart.gumroad.com/l/AshbeastWinterCas",
+  "image": "https://public-files.gumroad.com/oby71i4y7mqkkpebepjojm7ib4m8",
+  "bases": [
+   "Ashbeast"
+  ],
+  "key": "ashbeastwintercas",
+  "firstSeen": "2026-12-27",
+  "ids": {
+   "jinxxy": "4061292804633003227",
+   "gumroad": "ga4x8Xg5H26O8tQLYd2Kqg=="
+  }
+ },
+ {
   "name": "Winter Christmas Sweater For Awa Avatar",
   "collection": "christmas",
   "price": "$10",
