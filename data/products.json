@@ -1,5 +1,22 @@
 [
  {
+  "name": "New Year Party Outfit 2027 For Novabeast 1.2",
+  "collection": "christmas",
+  "price": "$10",
+  "jinxxy": "https://jinxxy.com/perfecto/NewYearParty27Nova",
+  "gumroad": "https://perfectodoart.gumroad.com/l/NewYearParty27Nova",
+  "image": "https://public-files.gumroad.com/86pu6xujs98b9xhz9xyt8a3j12k3",
+  "bases": [
+   "Novabeast 1.2"
+  ],
+  "key": "newyearparty27nova",
+  "firstSeen": "2027-01-01",
+  "ids": {
+   "jinxxy": "4064636185861948685",
+   "gumroad": "SPVJshsytCKcp8cS6A5zJQ=="
+  }
+ },
+ {
   "name": "Winter Christmas Sweater For Ashbeast",
   "collection": "christmas",
   "price": "$10",
